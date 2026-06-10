@@ -121,7 +121,8 @@
 <!-- Firebase -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getFirestore, doc, setDoc, onSnapshot, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBdC04xk6pht50lOf3P4fIiazZ3E3nAvgE",
@@ -134,7 +135,11 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+const auth = getAuth(app);
 const DOC_REF = doc(db, "fleet", "state");
+
+// autentificare anonimă înainte de orice operație
+signInAnonymously(auth).catch(e => console.error("Auth error:", e));
 
 const DEFAULT_NUME = [
   "GR21TEX","CL30ABS","IF68SMA","IF64SMA","IF30YAC",

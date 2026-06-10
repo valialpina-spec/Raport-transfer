@@ -138,8 +138,15 @@ const db = getFirestore(app);
 const auth = getAuth(app);
 const DOC_REF = doc(db, "fleet", "state");
 
-// autentificare anonimă înainte de orice operație
-signInAnonymously(auth).catch(e => console.error("Auth error:", e));
+// autentificare anonimă — așteptăm să fie gata
+let authReady = false;
+signInAnonymously(auth).then(() => {
+  authReady = true;
+  setSyncStatus("ok");
+}).catch(e => {
+  console.error("Auth error:", e);
+  setSyncStatus("err");
+});
 
 const DEFAULT_NUME = [
   "GR21TEX","CL30ABS","IF68SMA","IF64SMA","IF30YAC",
@@ -281,16 +288,19 @@ function deleteTir(id) {
 
 // ── ACȚIUNI PRINCIPALE ────────────────────────────
 function handleSosit(id) {
+  if(!authReady) { alert("Se conectează... încearcă din nou!"); return; }
   const t = trucks.find(x=>x.id===id); if(!t||t.tSosit) return;
   t.tSosit = new Date().toISOString(); t.stage = "activ";
   saveToFirebase();
 }
 function handleRampa(id) {
+  if(!authReady) { alert("Se conectează... încearcă din nou!"); return; }
   const t = trucks.find(x=>x.id===id); if(!t||t.stage!=="activ") return;
   t.tRampa = new Date().toISOString(); t.stage = "rampa";
   saveToFirebase();
 }
 function handleDescarcat(id) {
+  if(!authReady) { alert("Se conectează... încearcă din nou!"); return; }
   const t = trucks.find(x=>x.id===id); if(!t||t.stage!=="rampa") return;
   const now = new Date().toISOString();
   if(!t.history) t.history=[];

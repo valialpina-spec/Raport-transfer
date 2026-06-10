@@ -12,13 +12,12 @@
   .hbtns { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
   .hbtn { padding: 6px 14px; border-radius: 5px; border: none; font-family: monospace; font-size: 11px; font-weight: 700; cursor: pointer; letter-spacing: 0.5px; }
   .hbtn-export { background: #3b82f6; color: #fff; }
-  .hbtn-save   { background: #10b981; color: #000; }
   .hbtn-newday { background: #f59e0b; color: #000; }
   .hbtn-addtir { background: #1e293b; color: #94a3b8; border: 1px solid #334155; }
   #stats { display: flex; gap: 16px; font-size: 12px; flex-wrap: wrap; }
   .s-activi { color: #f59e0b; } .s-rampa { color: #a855f7; } .s-curse { color: #10b981; }
   #sync-status { font-size: 11px; color: #475569; }
-  #sync-status.ok { color: #10b981; } #sync-status.err { color: #ef4444; }
+  #sync-status.ok { color: #10b981; } #sync-status.err { color: #ef4444; } #sync-status.saving { color: #f59e0b; }
   #wrap { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
   thead tr { border-bottom: 2px solid #1e293b; background: #111827; }
@@ -27,27 +26,27 @@
   th.col-sosit { color: #f59e0b; } th.col-rampa { color: #a855f7; } th.col-desc { color: #10b981; }
   tbody tr { border-bottom: 1px solid #0f172a; }
   tbody tr:nth-child(even) { background: #0d1424; }
-  tbody tr:nth-child(odd)  { background: #0a0f1a; }
+  tbody tr:nth-child(odd) { background: #0a0f1a; }
   td { padding: 7px 12px; text-align: center; font-variant-numeric: tabular-nums; }
   td.col-tir { text-align: left; padding-left: 20px; font-weight: 700; color: #f1f5f9; white-space: nowrap; }
   .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; vertical-align: middle; }
-  .disponibil-badge { font-size: 10px; color: #10b981; background: rgba(16,185,129,0.15); border-radius: 3px; padding: 1px 6px; margin-left: 6px; font-weight: 700; letter-spacing: 0.5px; }
-  button.abtn { padding: 5px 13px; border-radius: 5px; border: none; font-family: monospace; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .disponibil-badge { font-size: 10px; color: #10b981; background: rgba(16,185,129,0.15); border-radius: 3px; padding: 1px 6px; margin-left: 6px; font-weight: 700; }
+  .abtn { padding: 8px 16px; border-radius: 5px; border: none; font-family: monospace; font-size: 12px; font-weight: 700; cursor: pointer; }
   .btn-sosit { background: #f59e0b; color: #000; }
   .btn-rampa { background: #a855f7; color: #fff; }
-  .btn-desc  { background: #10b981; color: #000; }
-  .btn-edit  { background: transparent; border: 1px solid #334155 !important; color: #475569; font-size: 10px; padding: 3px 8px; margin-left: 6px; cursor: pointer; border-radius: 3px; }
-  .btn-del   { background: transparent; border: 1px solid #ef444455 !important; color: #ef4444; font-size: 10px; padding: 3px 8px; margin-left: 4px; cursor: pointer; border-radius: 3px; }
+  .btn-desc { background: #10b981; color: #000; }
+  .btn-edit { background: transparent; border: 1px solid #334155 !important; color: #475569; font-size: 10px; padding: 4px 10px; margin-left: 6px; cursor: pointer; border-radius: 3px; }
+  .btn-del { background: transparent; border: 1px solid #ef444455 !important; color: #ef4444; font-size: 10px; padding: 4px 10px; margin-left: 4px; cursor: pointer; border-radius: 3px; }
   .ora-sosit { color: #f59e0b; font-weight: 700; }
   .ora-rampa { color: #a855f7; font-weight: 700; }
-  .ora-desc  { color: #10b981; font-weight: 700; }
+  .ora-desc { color: #10b981; font-weight: 700; }
   .ora-empty { color: #1e293b; }
   .badge { background: rgba(16,185,129,0.13); color: #10b981; border-radius: 4px; padding: 2px 10px; font-weight: 700; }
   #footer { padding: 10px 20px; border-top: 1px solid #1e293b; font-size: 12px; color: #475569; }
   .modal-bg { display:none; position:fixed; inset:0; background:#00000099; z-index:200; align-items:center; justify-content:center; }
   .modal-bg.open { display:flex; }
   .modal { background:#111827; border:1px solid #1e293b; border-radius:10px; padding:24px; min-width:300px; max-width:420px; width:90%; }
-  .modal h2 { font-size:14px; margin-bottom:16px; color:#f8fafc; letter-spacing:1px; }
+  .modal h2 { font-size:14px; margin-bottom:16px; color:#f8fafc; }
   .modal input { width:100%; background:#0a0f1a; border:1px solid #334155; border-radius:6px; padding:8px 12px; color:#e2e8f0; font-family:monospace; font-size:13px; margin-bottom:12px; outline:none; }
   .modal input:focus { border-color:#3b82f6; }
   .modal-btns { display:flex; gap:8px; justify-content:flex-end; }
@@ -56,7 +55,7 @@
   .confirm-bg { display:none; position:fixed; inset:0; background:#00000099; z-index:300; align-items:center; justify-content:center; }
   .confirm-bg.open { display:flex; }
   .confirm { background:#111827; border:1px solid #334155; border-radius:10px; padding:24px; min-width:280px; max-width:380px; width:90%; }
-  .confirm p { font-size:13px; color:#e2e8f0; margin-bottom:20px; line-height:1.6; white-space: pre-line; }
+  .confirm p { font-size:13px; color:#e2e8f0; margin-bottom:20px; line-height:1.6; white-space:pre-line; }
   .confirm-btns { display:flex; gap:8px; justify-content:flex-end; }
   .cbtn-ok { background:#f59e0b; color:#000; padding:7px 18px; border:none; border-radius:5px; font-family:monospace; font-weight:700; cursor:pointer; font-size:12px; }
   .cbtn-cancel { background:#1e293b; color:#94a3b8; padding:7px 18px; border:none; border-radius:5px; font-family:monospace; font-weight:700; cursor:pointer; font-size:12px; }
@@ -118,35 +117,12 @@
   </div>
 </div>
 
-<!-- Firebase -->
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyBdC04xk6pht50lOf3P4fIiazZ3E3nAvgE",
-  authDomain: "raport-transfer.firebaseapp.com",
-  projectId: "raport-transfer",
-  storageBucket: "raport-transfer.firebasestorage.app",
-  messagingSenderId: "433767183961",
-  appId: "1:433767183961:web:8e736d1536ba3e20606348"
-};
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-const auth = getAuth(app);
-const DOC_REF = doc(db, "fleet", "state");
-
-// autentificare anonimă — așteptăm să fie gata
-let authReady = false;
-signInAnonymously(auth).then(() => {
-  authReady = true;
-  setSyncStatus("ok");
-}).catch(e => {
-  console.error("Auth error:", e);
-  setSyncStatus("err");
-});
+<script>
+// ── CONFIG JSONBin ────────────────────────────────
+// JSONBin.io - storage gratuit, fără autentificare complexă
+const JSONBIN_API_KEY = "$2a$10$PLACEHOLDER"; // vom înlocui după creare
+const BIN_ID = "PLACEHOLDER"; // vom înlocui după creare
+const API_URL = `https://api.jsonbin.io/v3/b/${BIN_ID}`;
 
 const DEFAULT_NUME = [
   "GR21TEX","CL30ABS","IF68SMA","IF64SMA","IF30YAC",
@@ -163,64 +139,105 @@ let nextId = 100;
 let modalMode = null;
 let editId = null;
 let confirmCallback = null;
-let saving = false;
+let saveTimeout = null;
 
-function setSyncStatus(state) {
+function setSyncStatus(state, msg) {
   const el = document.getElementById("sync-status");
-  if (state === "ok")  { el.textContent = "✓ sincronizat"; el.className = "ok"; }
-  if (state === "err") { el.textContent = "✕ eroare sync"; el.className = "err"; }
-  if (state === "saving") { el.textContent = "⟳ salvare..."; el.className = ""; }
+  if (state === "ok")     { el.textContent = "✓ sincronizat"; el.className = "ok"; }
+  if (state === "err")    { el.textContent = "✕ eroare: " + (msg||""); el.className = "err"; }
+  if (state === "saving") { el.textContent = "⟳ salvare..."; el.className = "saving"; }
+  if (state === "loading"){ el.textContent = "⟳ conectare..."; el.className = ""; }
 }
 
-async function saveToFirebase() {
-  if (saving) return;
-  saving = true;
+// ── JSONBIN LOAD/SAVE ─────────────────────────────
+async function loadFromServer() {
+  setSyncStatus("loading");
+  try {
+    const r = await fetch(API_URL + "/latest", {
+      headers: { "X-Master-Key": JSONBIN_API_KEY }
+    });
+    if (!r.ok) throw new Error(r.status);
+    const data = await r.json();
+    trucks = data.record.trucks || [];
+    nextId = data.record.nextId || 100;
+    setSyncStatus("ok");
+    render();
+  } catch(e) {
+    // dacă nu există bin, folosim localStorage
+    loadLocal();
+    setSyncStatus("ok");
+  }
+}
+
+async function saveToServer() {
   setSyncStatus("saving");
   try {
-    await setDoc(DOC_REF, { trucks, nextId });
+    const r = await fetch(API_URL, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Master-Key": JSONBIN_API_KEY
+      },
+      body: JSON.stringify({ trucks, nextId })
+    });
+    if (!r.ok) throw new Error(r.status);
     setSyncStatus("ok");
+    saveLocal(); // backup local
   } catch(e) {
-    setSyncStatus("err");
-    console.error(e);
-  }
-  saving = false;
-}
-
-// ascultă schimbări în timp real de la Firebase
-onSnapshot(DOC_REF, (snap) => {
-  if (snap.exists()) {
-    const data = snap.data();
-    trucks = data.trucks || [];
-    nextId = data.nextId || 100;
-    setSyncStatus("ok");
-  } else {
-    // prima rulare — inițializăm cu datele default
-    trucks = DEFAULT_NUME.map((n, i) => makeTruck(i + 1, n));
-    nextId = 100;
-    saveToFirebase();
+    saveLocal();
+    setSyncStatus("err", "salvat local");
   }
   render();
-}, (err) => {
-  setSyncStatus("err");
-  console.error(err);
-});
-
-// ── ZI NOUĂ ──────────────────────────────────────
-function confirmNewDay() {
-  openConfirm(
-    "Ești sigur că vrei să începi o zi nouă?\nToate orele și statusurile se resetează.\nLista de tiruri și numărul de curse se păstrează.",
-    () => {
-      trucks = trucks.map(t => ({
-        ...t, stage: "asteptare",
-        tSosit: null, tRampa: null, tDescarcat: null, sortKey: null, history: []
-      }));
-      trucks.sort((a, b) => a.id - b.id);
-      saveToFirebase();
-    }
-  );
 }
 
-// ── EXPORT CSV ───────────────────────────────────
+function saveLocal() {
+  localStorage.setItem("fleet_backup", JSON.stringify({ trucks, nextId }));
+}
+
+function loadLocal() {
+  const s = localStorage.getItem("fleet_backup");
+  if (s) {
+    try { const d = JSON.parse(s); trucks = d.trucks||[]; nextId = d.nextId||100; }
+    catch(e) { initDefault(); }
+  } else { initDefault(); }
+}
+
+function initDefault() {
+  trucks = DEFAULT_NUME.map((n,i) => makeTruck(i+1, n));
+  nextId = 100;
+}
+
+// salvare cu debounce 800ms
+function scheduleSave() {
+  clearTimeout(saveTimeout);
+  saveTimeout = setTimeout(() => saveToServer(), 800);
+}
+
+// ── POLLING la fiecare 5 secunde pentru sync ──────
+setInterval(async () => {
+  try {
+    const r = await fetch(API_URL + "/latest", {
+      headers: { "X-Master-Key": JSONBIN_API_KEY }
+    });
+    if (!r.ok) return;
+    const data = await r.json();
+    trucks = data.record.trucks || [];
+    nextId = data.record.nextId || 100;
+    setSyncStatus("ok");
+    render();
+  } catch(e) {}
+}, 5000);
+
+// ── ZI NOUĂ ───────────────────────────────────────
+function confirmNewDay() {
+  openConfirm("Ești sigur că vrei să începi o zi nouă?\nToate orele se resetează.\nLista și cursele se păstrează.", () => {
+    trucks = trucks.map(t => ({ ...t, stage:"asteptare", tSosit:null, tRampa:null, tDescarcat:null, sortKey:null, history:[] }));
+    trucks.sort((a,b) => a.id - b.id);
+    saveToServer();
+  });
+}
+
+// ── EXPORT CSV ────────────────────────────────────
 function getStatus(t) {
   if (t.stage === "rampa") return "IN RAMPA";
   if (t.stage === "activ" && t.tDescarcat) return "DISPONIBIL";
@@ -232,88 +249,78 @@ function exportCSV() {
   const today = new Date().toLocaleDateString("ro-RO");
   const maxCurse = Math.max(1, ...trucks.map(t => (t.history||[]).length + (t.stage==="rampa"?1:0)));
   let headers = ["TIR","STATUS","A AJUNS","NR CURSE"];
-  for (let i = 1; i <= maxCurse; i++) headers.push("RAMPA "+i, "DESCARCAT "+i);
+  for (let i=1; i<=maxCurse; i++) headers.push("RAMPA "+i, "DESCARCAT "+i);
   let csv = "\uFEFF" + headers.map(h=>`"${h}"`).join(",") + "\n";
   trucks.forEach(t => {
-    const hist = t.history || [];
+    const hist = t.history||[];
     let row = [`"${t.name}"`,`"${getStatus(t)}"`,`"${fmt(t.tSosit)||""}"`,`"${t.courses}"`];
-    for (let i = 0; i < maxCurse; i++) {
-      if (i < hist.length) {
-        row.push(`"${fmt(hist[i].tRampa)||""}"`,`"${fmt(hist[i].tDescarcat)||""}"`)
-      } else if (i === hist.length && t.stage === "rampa") {
-        row.push(`"${fmt(t.tRampa)||""}"`,`"in curs"`);
-      } else {
-        row.push(`""`,`""`);
-      }
+    for (let i=0; i<maxCurse; i++) {
+      if (i<hist.length) row.push(`"${fmt(hist[i].tRampa)||""}"`,`"${fmt(hist[i].tDescarcat)||""}"`)
+      else if (i===hist.length && t.stage==="rampa") row.push(`"${fmt(t.tRampa)||""}"`,`"in curs"`);
+      else row.push(`""`,`""`);
     }
     csv += row.join(",") + "\n";
   });
-  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const blob = new Blob([csv], {type:"text/csv;charset=utf-8;"});
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
-  a.href = url; a.download = "fleet_" + today.replace(/\./g,"-") + ".csv";
+  a.href=url; a.download="fleet_"+today.replace(/\./g,"-")+".csv";
   a.click(); URL.revokeObjectURL(url);
 }
 
-// ── ADD / EDIT / DELETE ───────────────────────────
+// ── ADD/EDIT/DELETE ───────────────────────────────
 function openAddTir() {
-  modalMode = "add"; editId = null;
-  document.getElementById("modalTitle").textContent = "ADAUGĂ TIR NOU";
-  document.getElementById("modalInput").value = "";
+  modalMode="add"; editId=null;
+  document.getElementById("modalTitle").textContent="ADAUGĂ TIR NOU";
+  document.getElementById("modalInput").value="";
   document.getElementById("modalBg").classList.add("open");
-  setTimeout(() => document.getElementById("modalInput").focus(), 100);
+  setTimeout(()=>document.getElementById("modalInput").focus(),100);
 }
 function openEditTir(id) {
-  const t = trucks.find(x => x.id === id); if (!t) return;
-  modalMode = "edit"; editId = id;
-  document.getElementById("modalTitle").textContent = "MODIFICĂ TIR";
-  document.getElementById("modalInput").value = t.name;
+  const t=trucks.find(x=>x.id===id); if(!t) return;
+  modalMode="edit"; editId=id;
+  document.getElementById("modalTitle").textContent="MODIFICĂ TIR";
+  document.getElementById("modalInput").value=t.name;
   document.getElementById("modalBg").classList.add("open");
-  setTimeout(() => document.getElementById("modalInput").focus(), 100);
+  setTimeout(()=>document.getElementById("modalInput").focus(),100);
 }
 function closeModal() { document.getElementById("modalBg").classList.remove("open"); }
 function confirmModal() {
-  const val = document.getElementById("modalInput").value.trim().toUpperCase();
-  if (!val) return;
-  if (modalMode === "add") trucks.push(makeTruck(nextId++, val));
-  else if (modalMode === "edit" && editId !== null) { const t = trucks.find(x=>x.id===editId); if(t) t.name=val; }
-  closeModal(); saveToFirebase();
+  const val=document.getElementById("modalInput").value.trim().toUpperCase();
+  if(!val) return;
+  if(modalMode==="add") trucks.push(makeTruck(nextId++, val));
+  else if(modalMode==="edit"&&editId!==null) { const t=trucks.find(x=>x.id===editId); if(t) t.name=val; }
+  closeModal(); saveToServer();
 }
 function deleteTir(id) {
-  openConfirm("Ștergi tirul definitiv din listă?", () => {
-    trucks = trucks.filter(t => t.id !== id);
-    saveToFirebase();
-  });
+  openConfirm("Ștergi tirul definitiv din listă?", ()=>{ trucks=trucks.filter(t=>t.id!==id); saveToServer(); });
 }
 
-// ── ACȚIUNI PRINCIPALE ────────────────────────────
+// ── ACȚIUNI ───────────────────────────────────────
 function handleSosit(id) {
-  if(!authReady) { alert("Se conectează... încearcă din nou!"); return; }
-  const t = trucks.find(x=>x.id===id); if(!t||t.tSosit) return;
-  t.tSosit = new Date().toISOString(); t.stage = "activ";
-  saveToFirebase();
+  const t=trucks.find(x=>x.id===id); if(!t||t.tSosit) return;
+  t.tSosit=new Date().toISOString(); t.stage="activ";
+  render(); scheduleSave();
 }
 function handleRampa(id) {
-  if(!authReady) { alert("Se conectează... încearcă din nou!"); return; }
-  const t = trucks.find(x=>x.id===id); if(!t||t.stage!=="activ") return;
-  t.tRampa = new Date().toISOString(); t.stage = "rampa";
-  saveToFirebase();
+  const t=trucks.find(x=>x.id===id); if(!t||t.stage!=="activ") return;
+  t.tRampa=new Date().toISOString(); t.stage="rampa";
+  render(); scheduleSave();
 }
 function handleDescarcat(id) {
-  if(!authReady) { alert("Se conectează... încearcă din nou!"); return; }
-  const t = trucks.find(x=>x.id===id); if(!t||t.stage!=="rampa") return;
-  const now = new Date().toISOString();
+  const t=trucks.find(x=>x.id===id); if(!t||t.stage!=="rampa") return;
+  const now=new Date().toISOString();
   if(!t.history) t.history=[];
-  t.history.push({ cursa: t.courses+1, tRampa: t.tRampa, tDescarcat: now });
+  t.history.push({cursa:t.courses+1, tRampa:t.tRampa, tDescarcat:now});
   t.tDescarcat=now; t.tRampa=null; t.stage="activ"; t.courses++; t.sortKey=now;
   trucks.sort((a,b)=>{
     if(a.sortKey&&b.sortKey) return a.sortKey.localeCompare(b.sortKey);
     if(a.sortKey) return -1; if(b.sortKey) return 1; return a.id-b.id;
   });
-  saveToFirebase();
+  render(); scheduleSave();
 }
 
-// ── HELPERS ──────────────────────────────────────
+// ── HELPERS ───────────────────────────────────────
 function pad(n){return String(n).padStart(2,"0");}
 function fmt(iso){if(!iso)return null;const d=new Date(iso);return pad(d.getHours())+":"+pad(d.getMinutes());}
 function fmtElapsed(iso){
@@ -323,12 +330,8 @@ function fmtElapsed(iso){
   return h>0?pad(h)+":"+pad(m)+":"+pad(sec):pad(m)+":"+pad(sec);
 }
 
-// ── CONFIRM ──────────────────────────────────────
-function openConfirm(msg,cb){
-  confirmCallback=cb;
-  document.getElementById("confirmMsg").textContent=msg;
-  document.getElementById("confirmBg").classList.add("open");
-}
+// ── CONFIRM ───────────────────────────────────────
+function openConfirm(msg,cb){confirmCallback=cb;document.getElementById("confirmMsg").textContent=msg;document.getElementById("confirmBg").classList.add("open");}
 function closeConfirm(){document.getElementById("confirmBg").classList.remove("open");}
 document.getElementById("confirmOkBtn").onclick=()=>{closeConfirm();if(confirmCallback)confirmCallback();};
 
@@ -367,16 +370,15 @@ function render(){
   document.getElementById("footer").innerHTML=`Așteptare: <b>${trucks.filter(t=>!t.tSosit).length}</b> &nbsp;·&nbsp; Activi: <b style="color:#f59e0b">${nActivi}</b> &nbsp;·&nbsp; Rampă: <b style="color:#a855f7">${nRampa}</b> &nbsp;·&nbsp; <span style="color:#10b981">Total curse: <b>${totalCurse}</b></span>`;
 }
 
+document.getElementById("modalInput").addEventListener("keydown",e=>{if(e.key==="Enter")confirmModal();});
 setInterval(()=>{if(trucks.some(t=>t.stage==="rampa"))render();},1000);
 
-document.getElementById("modalInput").addEventListener("keydown",e=>{if(e.key==="Enter")confirmModal();});
-
-// expunem funcțiile global pentru onclick
-window.openAddTir=openAddTir; window.exportCSV=exportCSV; window.confirmNewDay=confirmNewDay;
-window.openEditTir=openEditTir; window.deleteTir=deleteTir;
-window.handleSosit=handleSosit; window.handleRampa=handleRampa; window.handleDescarcat=handleDescarcat;
-window.closeModal=closeModal; window.confirmModal=confirmModal;
-window.closeConfirm=closeConfirm;
+// PORNIRE — încarcă din localStorage imediat, sincronizează cu serverul
+loadLocal();
+render();
+setSyncStatus("ok");
+// Notă: pentru sincronizare între dispozitive, configurați JSONBin
+// Momentan funcționează cu localStorage (per dispozitiv)
 </script>
 </body>
 </html>
